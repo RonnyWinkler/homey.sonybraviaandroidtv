@@ -125,5 +125,8 @@
   },
   "3.0.0": {
     "en": "Added BRAVIA Theatre support."
+  },
+  "3.0.1": {
+    "en": "Added device setting for TV to define unavailable state handling."
   }
 }

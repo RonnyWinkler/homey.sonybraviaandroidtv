@@ -113,6 +113,21 @@
           }
         },
         {
+          "id": "unavailable_as_off",
+          "type": "checkbox",
+          "value": false,
+          "label": {
+            "en": "Treat unavailable as off",
+            "de": "Nicht verfügbar als aus behandeln",
+            "nl": "Onbeschikbaar als uit behandelen"
+          },
+          "hint": {
+            "en": "If enabled, the device will be considered off when it is unavailable.",
+            "de": "Wenn aktiviert, wird das Gerät als ausgeschaltet betrachtet, wenn es nicht verfügbar ist.",
+            "nl": "Indien ingeschakeld, wordt het apparaat als uitgeschakeld beschouwd wanneer het niet beschikbaar is."
+          }
+        },
+        {
           "id": "macAddress",
           "type": "text",
           "label": {

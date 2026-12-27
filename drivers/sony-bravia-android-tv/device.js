@@ -1,11 +1,13 @@
 const Homey = require('homey');
 const SonyBraviaAndroidTvCommunicator = require('../../lib/sony-bravia-android-tv-communicator');
 const SonyBraviaCapabilities = require('../../lib/capabilities');
+const UNAVAILABLE_THRESHOLD = 5; // Number of consecutive unavailable checks before treating as off
 
 class SonyBraviaAndroidTvDevice extends Homey.Device {
   async onInit() {
     await this._checkCapabilities();
     this.data = this._generateDeviceObject();
+    this._unavailableCounter = 0;
 
     this.log(`${this.data.name} initialized.`);
 
@@ -148,13 +150,20 @@ class SonyBraviaAndroidTvDevice extends Homey.Device {
   }
 
   async checkDevice() {
-    // this.log("Check device state...");
+    this.log("Check device state...");
     if (await this._checkDeviceAvailability()){
+      this._unavailableCounter = 0;
       await this._checkDevicePowerState();
       await this._checkDeviceVolume();
       await this._checkPlayingContent();
       await this._checkSoundSettings();
       await this._checkPowerSavingMode();
+    }
+    else{
+      this._unavailableCounter++;
+      if (this.getSettings('unavailable_as_off') && this._unavailableCounter >= UNAVAILABLE_THRESHOLD){
+        this.setCapabilityValue('onoff', false);
+      }
     }
   }
 
