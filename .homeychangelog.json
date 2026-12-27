@@ -128,5 +128,8 @@
   },
   "3.0.1": {
     "en": "Added device setting for TV to define unavailable state handling."
+  },
+  "3.0.2": {
+    "en": "Extended TV channel list."
   }
 }
